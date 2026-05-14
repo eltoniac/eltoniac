@@ -2,7 +2,7 @@
 # Uso: .\run_jupyter.ps1
 #      $env:EX07_NOTEBOOK='outro.ipynb'; .\run_jupyter.ps1
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 $ScriptDir = $PSScriptRoot
 $RepoRoot = (Resolve-Path (Join-Path $ScriptDir '..\..')).Path
 if (-not $env:JUPYTER_PORT) { $env:JUPYTER_PORT = '8888' }
