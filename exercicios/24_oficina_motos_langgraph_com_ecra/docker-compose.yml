@@ -1,0 +1,34 @@
+name: curso-ex24-com-ecra
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: oficina_motos_db_ex24
+    environment:
+      POSTGRES_USER: oficina_user
+      POSTGRES_PASSWORD: oficina_password
+      POSTGRES_DB: oficina_motos
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_ex24:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  streamlit:
+    build: .
+    container_name: oficina_motos_app_ex24
+    ports:
+      - "8501:8501"
+    depends_on:
+      - db
+    env_file:
+      - ../../.env
+    volumes:
+      - ../../.env:/app/.env:ro
+      - ./chroma_db:/app/chroma_db
+    environment:
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      PYTHONUNBUFFERED: "1"
+
+volumes:
+  pgdata_ex24:
