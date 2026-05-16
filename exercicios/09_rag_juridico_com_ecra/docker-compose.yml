@@ -33,19 +33,10 @@ services:
       - ex09_chroma:/app/sem_ecra/chroma_juridico
       - ex09_pdfs:/app/sem_ecra/pdf_fontes
     environment:
-      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
-      GEMINI_MODEL_EX09: ${GEMINI_MODEL_EX09:-}
-      GEMINI_MODEL_FALLBACKS: ${GEMINI_MODEL_FALLBACKS:-}
-      GEMINI_EMBEDDING_MODEL_004: ${GEMINI_EMBEDDING_MODEL_004:-}
-      GEMINI_EMBEDDING_MODEL_LEGACY: ${GEMINI_EMBEDDING_MODEL_LEGACY:-}
-      FASTEMBED_MODEL: ${FASTEMBED_MODEL:-}
-      FASTEMBED_CACHE_DIR: ${FASTEMBED_CACHE_DIR:-}
-      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-}
-      GEMINI_EMBEDDING_MODEL_ALT: ${GEMINI_EMBEDDING_MODEL_ALT:-}
+      # Variáveis lidas via env_file (../../.env)
       DATABASE_URL: postgresql://curso:curso@db:5432/juridico
       ANONYMIZED_TELEMETRY: "false"
+
       CHROMADB_ANONYMIZED_TELEMETRY: "false"
       PYTHONUNBUFFERED: "1"
 

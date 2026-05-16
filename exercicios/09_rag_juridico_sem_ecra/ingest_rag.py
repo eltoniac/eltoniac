@@ -40,14 +40,15 @@ def _load_local_env() -> None:
     for d in (here.parent, *here.parents):
         env = d / ".env"
         if env.is_file():
-            load_dotenv(env, override=False)
+            load_dotenv(env, override=True)
             return
 
 
 def _chroma_client_settings() -> "Settings":
     from chromadb.config import Settings
 
-    return Settings(anonymized_telemetry=False)
+    return Settings(anonymized_telemetry=False, is_persistent=True)
+
 
 
 class _GeminiAltEmbeddings:
@@ -235,8 +236,17 @@ def indexar_embeddings(
     if limpar and persist_directory.exists():
         import shutil
 
-        shutil.rmtree(persist_directory)
-        persist_directory.mkdir(parents=True, exist_ok=True)
+        # Em Docker, persist_directory pode ser um mount point (Device or resource busy).
+        # Apagamos o conteúdo em vez da pasta em si para evitar erro ao remover o mount.
+        for item in persist_directory.iterdir():
+            try:
+                if item.is_dir():
+                    shutil.rmtree(item)
+                else:
+                    item.unlink()
+            except Exception as e:
+                print(f"[ingest] Aviso: não foi possível remover `{item}` — {e}", flush=True)
+
 
     criadas: list[str] = []
     for collection_name, factory in factories.items():

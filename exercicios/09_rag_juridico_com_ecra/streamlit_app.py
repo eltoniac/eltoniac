@@ -18,7 +18,7 @@ for _extra in (HERE / "sem_ecra", HERE.parent / "09_rag_juridico_sem_ecra"):
 for d in (HERE, HERE.parent, *HERE.parents):
     env = d / ".env"
     if env.is_file():
-        load_dotenv(env, override=False)
+        load_dotenv(env, override=True)
         break
 
 # Antes de `import ingest_rag` / Chroma (telemetria PostHog vs. chromadb).
